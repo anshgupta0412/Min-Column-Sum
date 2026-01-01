@@ -1,0 +1,25 @@
+#include <iostream>
+#include <climits>
+using namespace std;
+
+int ColumnMax(int matrix[3][3], int rows, int cols){
+    int MaxSum = INT_MAX;
+    for(int i=0; i<cols; i++){
+        int columnSum = 0;
+        for(int j=0; j<rows; j++){
+            columnSum += matrix[j][i];
+        }
+        MaxSum = min(MaxSum, columnSum);
+    }
+    return MaxSum;
+}
+int main()
+{
+    int matrix[3][3] = {{1,2,3},{4,5,6},{7,8,9}};
+    int rows = 3;
+    int cols = 3;
+    
+    cout << ColumnMax(matrix, rows, cols); 
+    
+    return 0;
+}
